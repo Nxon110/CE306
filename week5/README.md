@@ -1,69 +1,13 @@
-# React + TypeScript + Vite
+1.Counter
+โค้ดนี้สร้างคอมโพเนนต์ Counter ที่มีการใช้งาน React hooks (useState) เพื่อเก็บสถานะของตัวนับ (count) และฟังก์ชันสำหรับเพิ่ม ลด หรือรีเซ็ตค่า ตัวคอมโพเนนต์จะมีปุ่มสามปุ่ม:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ปุ่ม + เพิ่ม ใช้ในการเพิ่มค่าของตัวนับ
 
-Currently, two official plugins are available:
+ปุ่ม - ลด ใช้ในการลดค่าของตัวนับ
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+ปุ่ม 🔄 Reset ใช้รีเซ็ตค่ากลับเป็น 0
 
-## Expanding the ESLint configuration
+ในส่วนของ UI มีการใช้สไตล์ inline เพื่อให้ดูเรียบง่ายและสวยงาม เช่น การกำหนดสีและการจัดตำแหน่งข้อความ โดยมีการแสดงผลค่าตัวนับอยู่ใน h1 ที่มีสีฟ้า
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2.UserForm
+โค้ดนี้สร้างฟอร์มที่ให้ผู้ใช้กรอกชื่อและอีเมล โดยใช้ useState เก็บข้อมูลในฟอร์มและสถานะการส่งข้อมูล (isSubmitted) ถ้าผู้ใช้กดปุ่ม Submit ระบบจะเช็กว่ามีการกรอกข้อมูลครบหรือไม่ ถ้าไม่ครบจะเตือนให้กรอกข้อมูล แต่ถ้าครบก็จะแสดงข้อมูลที่กรอกและเปลี่ยนสถานะเป็นส่งแล้ว พร้อมแสดงข้อมูลในฟอร์มที่ส่งแล้วในส่วนด้านล่างหากผู้ใช้กดปุ่ม Clear ข้อมูลในฟอร์มจะถูกล้างและสถานะจะรีเซ็ต

@@ -80,7 +80,6 @@ const UserForm: React.FC = () => {
         </div>
       </form>
 
-      {/* กล่องแสดงผล */}
       <div
         style={{
           marginTop: '20px',
